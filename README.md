@@ -14,7 +14,7 @@ Most "lift and shift" demos happen inside a single region and a single VPC, whic
 
 ## 🗺️ Network Topology
 
-**(paste screenshot here)**
+<img width="1779" height="884" alt="ChatGPT Image Jul 4, 2026, 11_21_31 PM" src="https://github.com/user-attachments/assets/e1a64e3c-d66e-43af-ad19-aa2d8d42057b" />
 
 The environment spans two regions. In **CN-Hong Kong**, `vpc-web` hosts the simulated on-premises data center: the Discuz blog frontend on `ECS-discuz` in `subnet-web`, and its MySQL 5.7 database on `ECS-mysql` in `subnet-db`, with the two subnets isolated from each other by network ACLs. A separate `vpc-test` hosts `ECS-test`, the user-side test host, connected to `vpc-web` through VPC peering. In **AP-Singapore**, `vpc-cce` hosts the containerized target — the `discuz` workload on a CCE cluster fronted by a Service, with `RDS-DB` in `subnet-db` — while `vpc-development` hosts `ECS-development`, the machine used to build and push the container image. VPN gateways interconnect Hong Kong and Singapore, carrying both the DRS migration traffic and the intranet access from `ECS-test` to the CCE-hosted blog.
 
